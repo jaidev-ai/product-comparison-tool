@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Compare - Find the Best Mobile for You</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <!-- Chart.js for Price History -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <header class="navbar">
+        <div class="container nav-content">
+            <div class="logo">
+                <i class="fa-solid fa-code-compare"></i>
+                <span>Smart Compare</span>
+            </div>
+
+            <div class="search-bar">
+                <input type="text" placeholder="Search for mobiles, laptops, electronics...">
+                <button aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
+            </div>
+
+            <nav class="nav-links">
+                <a href="#" class="active">Home</a>
+                <a href="#mobiles">Mobiles</a>
+                <a href="#compare">Compare</a>
+                <button id="theme-toggle" class="theme-toggle" aria-label="Toggle Dark Mode">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+            </nav>
+            <div class="mobile-menu-btn">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container hero-content">
+                <div class="hero-text">
+                    <h1>Compare Top Mobile Phones</h1>
+                    <p>Find the perfect smartphone that matches your needs and budget. Compare specifications, features,
+                        and real-time prices.</p>
+                    <a href="#compare" class="btn btn-primary">Start Comparing <i
+                            class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Product Grid Section -->
+        <section id="mobiles" class="products-section container">
+            <div class="section-header">
+                <h2>Featured Smartphones</h2>
+                <div class="header-actions">
+                    <p class="subtitle">Select products to see side-by-side comparison</p>
+                </div>
+            </div>
+
+            <div class="product-grid">
+                <!-- Product 1: iPhone 15 -->
+                <div class="product-card" data-id="iphone15">
+                    <div class="product-badge">Top Seller</div>
+                    <div class="product-image">
+                        <img src="assets/iphone_15.png" alt="Apple iPhone 15">
+                        <div class="quick-view">
+                            <button class="btn-icon"><i class="fa-regular fa-heart"></i></button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-brand">Apple</div>
+                        <h3 class="product-title">iPhone 15</h3>
+                        <div class="product-rating">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star-half-stroke"></i>
+                            <span>(4.8)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price">$799.00</span>
+                        </div>
+                        <button class="btn btn-outline btn-compare">
+                            <i class="fa-solid fa-plus"></i> Compare
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product 2: Samsung S24 Ultra -->
+                <div class="product-card" data-id="s24ultra">
+                    <div class="product-badge premium">Premium</div>
+                    <div class="product-image">
+                        <img src="assets/samsung_s24_ultra.png" alt="Samsung Galaxy S24 Ultra">
+                        <div class="quick-view">
+                            <button class="btn-icon"><i class="fa-regular fa-heart"></i></button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-brand">Samsung</div>
+                        <h3 class="product-title">Galaxy S24 Ultra</h3>
+                        <div class="product-rating">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <span>(4.9)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price">$1,299.00</span>
+                        </div>
+                        <button class="btn btn-outline btn-compare">
+                            <i class="fa-solid fa-plus"></i> Compare
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product 3: Google Pixel 8 -->
+                <div class="product-card" data-id="pixel8">
+                    <div class="product-image">
+                        <img src="assets/google_pixel.png" alt="Google Pixel 8">
+                        <div class="quick-view">
+                            <button class="btn-icon"><i class="fa-regular fa-heart"></i></button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-brand">Google</div>
+                        <h3 class="product-title">Pixel 8</h3>
+                        <div class="product-rating">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-regular fa-star"></i>
+                            <span>(4.6)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price">$699.00</span>
+                            <span class="old-price">$799.00</span>
+                        </div>
+                        <button class="btn btn-outline btn-compare">
+                            <i class="fa-solid fa-plus"></i> Compare
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product 4: Redmi Note 7 -->
+                <div class="product-card" data-id="redminote7">
+                    <div class="product-badge budget">Value</div>
+                    <div class="product-image">
+                        <img src="assets/redmi_note_7.png" alt="Xiaomi Redmi Note 7">
+                        <div class="quick-view">
+                            <button class="btn-icon"><i class="fa-regular fa-heart"></i></button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-brand">Xiaomi</div>
+                        <h3 class="product-title">Redmi Note 7</h3>
+                        <div class="product-rating">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star-half-stroke"></i>
+                            <i class="fa-regular fa-star"></i>
+                            <span>(4.3)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price">$144.00</span>
+                        </div>
+                        <button class="btn btn-outline btn-compare">
+                            <i class="fa-solid fa-plus"></i> Compare
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Detailed Comparison Table Section -->
+        <section id="compare" class="comparison-section container">
+            <div class="section-header">
+                <h2>Detailed Specifications Comparison</h2>
+                <p class="subtitle">Side-by-side technical breakdown</p>
+            </div>
+
+            <div class="table-container">
+                <table class="compare-table">
+                    <thead>
+                        <tr>
+                            <th>Features</th>
+                            <th data-id="iphone15">
+                                <img src="assets/iphone_15.png" alt="iPhone 15" class="table-img">
+                                <h4>iPhone 15</h4>
+                                <div class="price">$799</div>
+                            </th>
+                            <th data-id="s24ultra">
+                                <img src="assets/samsung_s24_ultra.png" alt="S24 Ultra" class="table-img">
+                                <h4>S24 Ultra</h4>
+                                <div class="price">$1,299</div>
+                            </th>
+                            <th data-id="pixel8">
+                                <img src="assets/google_pixel.png" alt="Pixel 8" class="table-img">
+                                <h4>Pixel 8</h4>
+                                <div class="price">$699</div>
+                            </th>
+                            <th data-id="redminote7">
+                                <img src="assets/redmi_note_7.png" alt="Redmi Note 7" class="table-img">
+                                <h4>Redmi Note 7</h4>
+                                <div class="price">$149</div>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="category-row">
+                            <td colspan="5">Display</td>
+                        </tr>
+                        <tr>
+                            <td class="feature-name">Screen Size</td>
+                            <td>6.1" OLED</td>
+                            <td>6.8" AMOLED 2X</td>
+                            <td>6.2" OLED</td>
+                            <td>6.3" IPS LCD</td>
+                        </tr>
+                        <tr>
+                            <td class="feature-name">Refresh Rate</td>
+                            <td>60Hz</td>
+                            <td>120Hz Adaptive</td>
+                            <td>120Hz</td>
+                            <td>60Hz</td>
+                        </tr>
+                        <tr class="category-row">
+                            <td colspan="5">Performance</td>
+                        </tr>
+                        <tr>
+                            <td class="feature-name">Processor</td>
+                            <td>A16 Bionic</td>
+                            <td>Snapdragon 8 Gen 3</td>
+                            <td>Google Tensor G3</td>
+                            <td>Snapdragon 660</td>
+                        </tr>
+                        <tr>
+                            <td class="feature-name">RAM</td>
+                            <td>6 GB</td>
+                            <td>12 GB</td>
+                            <td>8 GB</td>
+                            <td>3/4/6 GB</td>
+                        </tr>
+                        <tr class="category-row">
+                            <td colspan="5">Camera</td>
+                        </tr>
+                        <tr>
+                            <td class="feature-name">Main Camera</td>
+                            <td>48MP + 12MP UW</td>
+                            <td>200MP + 50MP + 12MP + 10MP</td>
+                            <td>50MP + 12MP UW</td>
+                            <td>48MP + 5MP Depth</td>
+                        </tr>
+                        <tr>
+                            <td class="feature-name">Front Camera</td>
+                            <td>12MP</td>
+                            <td>12MP</td>
+                            <td>10.5MP</td>
+                            <td>13MP</td>
+                        </tr>
+                        <tr class="category-row">
+                            <td colspan="5">Battery & OS</td>
+                        </tr>
+                        <tr>
+                            <td class="feature-name">Battery</td>
+                            <td>3349 mAh</td>
+                            <td>5000 mAh</td>
+                            <td>4575 mAh</td>
+                            <td>4000 mAh</td>
+                        </tr>
+                        <tr>
+                            <td class="feature-name">OS</td>
+                            <td>iOS 17</td>
+                            <td>Android 14 (One UI 6.1)</td>
+                            <td>Android 14</td>
+                            <td>Android 9.0 (MIUI 12)</td>
+                        </tr>
+                        <tr class="category-row">
+                            <td colspan="5">Price History (Last 5 Years)</td>
+                        </tr>
+                        <tr>
+                            <td class="feature-name">Price Trend</td>
+                            <td colspan="4">
+                                <div class="table-chart-container">
+                                    <canvas id="comparisonChart"></canvas>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Product Details Modal -->
+        <div id="product-modal" class="modal">
+            <div class="modal-content">
+                <span class="close-modal">&times;</span>
+                <div class="modal-body">
+                    <div class="modal-header-info">
+                        <div class="modal-img-container">
+                            <img id="modal-img" src="" alt="">
+                        </div>
+                        <div class="modal-title-area">
+                            <h2 id="modal-title"></h2>
+                            <p id="modal-brand"></p>
+                            <div class="modal-price" id="modal-price"></div>
+                            <div class="modal-actions">
+                                <button id="modal-add-btn" class="btn btn-outline">Add to Compare</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="modal-grid">
+                        <div class="modal-specs">
+                            <h3>Full Specifications</h3>
+                            <ul id="modal-specs-list" class="detailed-specs">
+                                <!-- Dynamic content -->
+                            </ul>
+                        </div>
+                        <div class="modal-chart">
+                            <h3>Price History Trend</h3>
+                            <div class="chart-wrapper">
+                                <canvas id="productPriceChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Compare Bar (Fixed at bottom) -->
+        <div id="compare-bar" class="compare-bar hidden">
+            <div class="container compare-bar-content">
+                <div class="compare-items">
+                    <!-- Added dynamically -->
+                </div>
+                <div class="compare-actions">
+                    <button class="btn btn-primary"
+                        onclick="document.getElementById('compare').scrollIntoView({behavior: 'smooth'})">Compare
+                        Now</button>
+                    <button id="clear-compare" class="btn btn-text">Clear All</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <div class="logo">
+                    <i class="fa-solid fa-code-compare"></i>
+                    <span>Smart Compare</span>
+                </div>
+                <p>The smartest way to compare electronics and make the best purchasing decisions.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h3>Categories</h3>
+                <ul>
+                    <li><a href="#">Smartphones</a></li>
+                    <li><a href="#">Laptops</a></li>
+                    <li><a href="#">Tablets</a></li>
+                    <li><a href="#">Smartwatches</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h3>Support</h3>
+                <ul>
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                </ul>
+            </div>
+            <div class="footer-newsletter">
+                <h3>Get Updates</h3>
+                <p>Subscribe to our newsletter for the latest tech reviews and price drops.</p>
+                <div class="newsletter-form">
+                    <input type="email" placeholder="Email address">
+                    <button class="btn btn-primary">Subscribe</button>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2026 Smart Compare. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
